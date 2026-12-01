@@ -63,21 +63,21 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean removeDeep(${pk.attrType}[] ids) {
-        List<${ClassName}Entity> records = baseMapper.selectBatchIds(CollUtil.toList(ids));
+        List<${ClassName}Entity> records = baseMapper.selectByIds(CollUtil.toList(ids));
         if (CollUtil.isEmpty(records)) {
             return Boolean.TRUE;
         }
         ${childClassName}Mapper.delete(Wrappers.<${ChildClassName}Entity>lambdaQuery()
                 .in(${ChildClassName}Entity::$str.getProperty($childField), records.stream()
                         .map(${ClassName}Entity::$str.getProperty($mainField)).collect(Collectors.toList())));
-        baseMapper.deleteBatchIds(CollUtil.toList(ids));
+        baseMapper.deleteByIds(CollUtil.toList(ids));
         return Boolean.TRUE;
     }
 
     @Override
     @Transactional(rollbackFor = Exception.class)
     public Boolean removeChild(${childPk.attrType}[] ids) {
-        ${childClassName}Mapper.deleteBatchIds(CollUtil.toList(ids));
+        ${childClassName}Mapper.deleteByIds(CollUtil.toList(ids));
         return Boolean.TRUE;
     }
 }

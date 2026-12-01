@@ -126,7 +126,7 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
             }
         }
 
-        return ${childClassName}Mapper.deleteBatchIds(CollUtil.toList(ids)) > 0;
+        return ${childClassName}Mapper.deleteByIds(CollUtil.toList(ids)) > 0;
     }
 
     /**
