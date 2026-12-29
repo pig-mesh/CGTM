@@ -139,7 +139,7 @@
             icon="Delete" 
             type="primary"
             v-auth="'${permissionPrefix}_del'"
-            @click="handleDelete(selectObjs.value)">
+            @click="handleDelete(selectObjs)">
             删除
           </el-button>
           <right-toolbar 
